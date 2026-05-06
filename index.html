@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="weather-shell">
+    <section class="search-panel" aria-labelledby="app-title">
+      <div>
+        <p class="eyebrow">Live city forecast</p>
+        <h1 id="app-title">Weather where you are headed</h1>
+      </div>
+
+      <form id="weather-form" class="weather-form">
+        <label for="city-input">City name</label>
+        <div class="input-row">
+          <input id="city-input" type="text" name="city" placeholder="Enter a city" autocomplete="address-level2" required>
+          <button type="submit">Search</button>
+        </div>
+      </form>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="weather-card" class="weather-card hidden" aria-live="polite">
+      <div class="weather-topline">
+        <div>
+          <p id="location-name" class="location-name"></p>
+          <p id="weather-summary" class="weather-summary"></p>
+        </div>
+        <div id="weather-icon" class="weather-icon" aria-hidden="true">SUN</div>
+      </div>
+
+      <div class="temperature-row">
+        <p><span id="current-temp">--</span><span class="unit">&deg;C</span></p>
+        <span id="feels-like">Feels like --&deg;C</span>
+      </div>
+
+      <div class="weather-grid">
+        <article>
+          <span>Humidity</span>
+          <strong id="humidity">--%</strong>
+        </article>
+        <article>
+          <span>Wind</span>
+          <strong id="wind-speed">-- km/h</strong>
+        </article>
+        <article>
+          <span>High</span>
+          <strong id="high-temp">--&deg;C</strong>
+        </article>
+        <article>
+          <span>Low</span>
+          <strong id="low-temp">--&deg;C</strong>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
